@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Interaksi Sosial</title>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;       /* Indigo */
+            --secondary: #14b8a6;     /* Teal */
+            --accent: #60a5fa;        /* Light Blue */
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --kahoot: #8644ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #6366f1, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        nav { display: flex; align-items: center; gap: 15px; }
+
+        nav button {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-quiz-nav {
+            background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%) !important;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+        .btn-quiz-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 80px 0 50px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+        }
+
+        .team-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 20px 30px;
+            display: inline-block;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .team-box h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        .team-box ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .team-box ul li {
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+
+        /* --- Cards Global Design (Glassmorphism) --- */
+        main { padding-bottom: 60px; }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .card h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card h2 i { color: var(--accent); }
+
+        blockquote {
+            background: rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin-top: 20px;
+            font-style: italic;
+            color: #c7d2fe;
+            border-radius: 0 12px 12px 0;
+            font-size: 1rem;
+        }
+
+        /* Layouts Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card ul { list-style: none; }
+        .card ul li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+            color: #cbd5e1;
+        }
+        .card ul li::before {
+            content: "\f058";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Sub-cards khusus bentuk interaksi */
+        .sub-card {
+            padding: 25px;
+            border-radius: 16px;
+            height: 100%;
+        }
+        .asosiatif { 
+            background: linear-gradient(135deg, rgba(13, 148, 136, 0.2) 0%, rgba(19, 78, 74, 0.4) 100%); 
+            border: 1px solid rgba(20, 184, 166, 0.3); 
+        }
+        .asosiatif h3 { color: #2dd4bf; margin-bottom: 15px; font-size: 1.25rem;}
+        
+        .disosiatif { 
+            background: linear-gradient(135deg, rgba(225, 29, 72, 0.15) 0%, rgba(136, 19, 55, 0.3) 100%); 
+            border: 1px solid rgba(244, 63, 94, 0.3); 
+        }
+        .disosiatif h3 { color: #fb7185; margin-bottom: 15px; font-size: 1.25rem;}
+
+        /* Faktor Grid */
+        .factors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .factor-item {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.04);
+            transition: all 0.3s ease;
+        }
+        .factor-item:hover {
+            background: rgba(255,255,255,0.03);
+            border-color: var(--accent);
+        }
+        .factor-item strong { color: var(--accent); display: block; margin-bottom: 5px; font-size: 1.05rem;}
+
+        /* Modern Table Area */
+        .table-responsive { overflow-x: auto; width: 100%; margin-top: 20px; border-radius: 12px; border: 1px solid var(--card-border); }
+        .table-penerapan { width: 100%; border-collapse: collapse; text-align: left; }
+        .table-penerapan th { background-color: #0f172a; color: var(--accent); padding: 16px; font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px;}
+        .table-penerapan td { padding: 16px; border-top: 1px solid var(--card-border); color: #cbd5e1; background: rgba(15, 23, 42, 0.2); }
+        .table-penerapan tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .border-green { border-top: 4px solid var(--success); }
+        .border-red { border-top: 4px solid var(--danger); }
+        .summary-card { background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0.6) 100%); border-left: 4px solid var(--primary); }
+
+        /* --- INTERACTIVE QUIZ INTERFACE (PREMIUM STYLE) --- */
+        .quiz-container-box {
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .score-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 15px 0;
+            position: sticky;
+            top: 73px;
+            z-index: 999;
+            border-bottom: 2px solid var(--primary);
+        }
+        .panel-flex { display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600;}
+        .panel-flex strong { color: var(--accent); font-size: 1.2rem; }
+
+        .question-group {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .question-group.active-question { box-shadow: 0 10px 20px rgba(99, 102, 241, 0.08); border-color: #cbd5e1; }
+        
+        .question { font-size: 1.2rem; font-weight: 700; color: #0f172a; margin-bottom: 20px; line-height: 1.5; }
+        
+        .badge-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge-pg { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .badge-tf { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); }
+
+        .options { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+        .opt-btn {
+            background: #ffffff;
+            color: #334155;
+            border: 2px solid #e2e8f0;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: left;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .opt-btn:hover:not(:disabled) {
+            transform: scale(1.01) translateY(-2px);
+            border-color: var(--primary);
+            background: #f4f5ff;
+            color: #4f46e5;
+        }
+
+        /* Feedback States Animasi */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .opt-btn.correct {
+            background: var(--success) !important;
+            color: white !important;
+            border-color: #065f46 !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            transform: scale(1.02);
+        }
+        .opt-btn.wrong {
+            background: var(--danger) !important;
+            color: white !important;
+            border-color: #991b1b !important;
+            animation: shake 0.3s ease-in-out;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+        }
+        .opt-btn.correct-highlight {
+            border: 2px dashed var(--success) !important;
+            background: #ecfdf5 !important;
+            color: #065f46 !important;
+        }
+
+        .feedback-msg { margin-top: 15px; font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 8px;}
+
+        /* --- Kahoot Link Box Modern --- */
+        .kahoot-box {
+            background: linear-gradient(135deg, #46178f 0%, #250b52 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0 20px 0;
+            box-shadow: 0 15px 35px rgba(70, 23, 143, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .kahoot-box h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
+        .kahoot-box p { font-size: 0.95rem; color: #d8b4fe; margin-bottom: 25px; }
+        .kahoot-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            color: #46178f;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .kahoot-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            background: #f3e8ff;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Result View */
+        .result-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            margin-top: 30px;
+            animation: fadeIn 0.6s ease;
+        }
+        .score-number { font-size: 3rem; font-weight: 800; color: #34d399; margin: 15px 0; letter-spacing: -1px;}
+
+        /* Animasi Alih Halaman */
+        .page-fade { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hidden { display: none !important; }
+
+        /* --- Footer --- */
+        footer {
+            background: #090d16;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--card-border);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!--               NAVIGASI TOPBAR              -->
+    <!-- ========================================== -->
+    <header>
+        <div class="container navbar">
+            <h1 class="logo" onclick="switchPage('materi')"><i class="fa-solid :  "></i> SocioNet</h1>
+            <nav>
+                <button id="nav-materi" class="active" onclick="switchPage('materi')"><i class="fa-solid fa-book-open"></i> Materi</button>
+                <button id="nav-quiz" class="btn-quiz-nav" onclick="switchPage('quiz')"><i class="fa-solid fa-gamepad"></i> Mulai Kuis</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!--         HALAMAN 1: MATERI INTERAKTIF       -->
+    <!-- ========================================== -->
+    <div id="page-materi" class="page-fade">
+        <section class="hero">
+            <div class="container">
+                <h2>Belajar Interaksi Sosial</h2>
+                <p>Memahami bagaimana manusia berkomunikasi, bekerja sama, dan membangun struktur masyarakat yang harmonis.</p>
+                
+                <div class="team-box">
+                    <h3><i class="fa-solid fa-users"></i> Anggota Kelompok:</h3>
+                    <ul>
+                        <li>Daffa Ibni C (9)</li>
+                        <li>Mawar Setiawati (21)</li>
+                        <li>Siti naila Arafah (31)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <main class="container">
+            <!-- Pengertian -->
+            <section class="card">
+                <h2><i class="fa-solid fa-circle-info"></i> 1. Pengertian Interaksi Sosial</h2>
+                <p><strong>Interaksi sosial</strong> adalah hubungan timbal balik yang dinamis antara individu dengan individu, individu dengan kelompok, atau antara kelompok dengan kelompok yang saling memengaruhi satu sama lain.</p>
+                <blockquote>
+                    <i class="fa-solid fa-quote-left" style="margin-right: 8px;"></i> Manusia adalah makhluk sosial (Zoon Politikon), yang berarti tidak dapat hidup sendiri dan selalu membutuhkan orang lain dalam memenuhi kebutuhan hidupnya.
+                </blockquote>
+            </section>
+
+            <!-- Ciri & Syarat -->
+            <div class="grid-2">
+                <section class="card">
+                    <h2><i class="fa-solid fa-magnifying-glass"></i> Ciri-Ciri Interaksi</h2>
+                    <ul>
+                        <li><strong>Jumlah pelaku:</strong> Melibatkan dua orang atau lebih.</li>
+                        <li><strong>Komunikasi:</strong> Adanya kontak yang menggunakan simbol atau bahasa.</li>
+                        <li><strong>Dimensi Waktu:</strong> Meliputi masa lalu, masa kini, dan masa depan.</li>
+                        <li><strong>Tujuan:</strong> Memiliki target atau maksud tertentu yang ingin dicapai.</li>
+                    </ul>
+                </section>
+
+                <section class="card">
+                    <h2><i class="fa-solid fa-sliders"></i> Syarat Terjadinya</h2>
+                    <ul>
+                        <li><strong>Kontak Sosial:</strong> Hubungan awal (bisa bersifat primer/langsung seperti bersalaman, atau sekunder seperti <i>chatting</i>).</li>
+                        <li><strong>Komunikasi:</strong> Proses penyampaian pesan agar maksud kedua belah pihak saling dipahami.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Bentuk-Bentuk -->
+            <section class="card">
+                <h2><i class="fa-solid fa-layer-group"></i> Bentuk-Bentuk Interaksi Sosial</h2>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">Interaksi sosial dibagi menjadi dua jalur utama berdasarkan efek yang ditimbulkannya:</p>
+                
+                <div class="grid-2">
+                    <div class="sub-card asosiatif">
+                        <h3><i class="fa-solid fa-handshake"></i> A. Interaksi Asosiatif (Persatuan)</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 15px; opacity: 0.9;">Proses yang mengarah pada kerja sama dan penyatuan pandangan antarpihak.</p>
+                        <ul>
+                            <li><strong>Kerja Sama:</strong> Usaha bersama mencapai tujuan (Contoh: Gotong royong).</li>
+                            <li><strong>Akomodasi:</strong> Upaya meredakan konflik (Contoh: Musyawarah).</li>
+                            <li><strong>Asimilasi:</strong> Peleburan dua budaya menghasilkan budaya baru tunggal.</li>
+                            <li><strong>Akulturasi:</strong> Penerimaan budaya baru tanpa menghilangkan ciri budaya lama.</li>
+                        </ul>
+                    </div>
+                    <div class="sub-card disosiatif">
+                        <h3><i class="fa-solid fa-burst"></i> B. Interaksi Disosiatif (Perpecahan)</h3>
+                        <p style="font-size: 0.95rem; margin-bottom: 15px; opacity: 0.9;">Proses hubungan yang cenderung mengarah pada oposisi atau perpecahan.</p>
+                        <ul>
+                            <li><strong>Persaingan (Kompetisi):</strong> Perebutan prestasi tanpa jalan kekerasan.</li>
+                            <li><strong>Kontravensi:</strong> Penolakan/ketidaksukaan rahasia (Contoh: Gosip).</li>
+                            <li><strong>Konflik:</strong> Pertentangan terbuka disertai ancaman fisik.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faktor Pendorong -->
+            <section class="card">
+                <h2><i class="fa-solid fa-bolt"></i> Faktor Pendorong Interaksi Sosial</h2>
+                <div class="factors-grid">
+                    <div class="factor-item"><strong>Imitasi</strong>Meniru tindakan atau penampilan luar orang lain secara sekilas.</div>
+                    <div class="factor-item"><strong>Sugesti</strong>Terpengaruh pandangan atau ajakan orang lain tanpa dipikir kritis.</div>
+                    <div class="factor-item"><strong>Identifikasi</strong>Kecenderungan mendalam untuk menjadi persis sama dengan sosok idola.</div>
+                    <div class="factor-item"><strong>Simpati</strong>Rasa tertarik, kagum, atau peduli kepada pihak lain.</div>
+                    <div class="factor-item"><strong>Empati</strong>Merasakan penderitaan mendalam orang lain seolah mengalaminya sendiri.</div>
+                </div>
+            </section>
+
+            <!-- Penerapan Table -->
+            <section class="card">
+                <h2><i class="fa-solid fa-graduation-cap"></i> Penerapan & Contoh di Sekolah</h2>
+                <div class="table-responsive">
+                    <table class="table-penerapan">
+                        <thead>
+                            <tr>
+                                <th>Jenis Interaksi</th>
+                                <th>Contoh Penerapan Nyata</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 600; color: white;">Individu vs Individu</td>
+                                <td>Seorang siswa bertanya kepada guru mengenai rumus matematika.</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: white;">Individu vs Kelompok</td>
+                                <td>Ketua OSIS memaparkan program kerja di depan seluruh anggota kelompok.</td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600; color: white;">Kelompok vs Kelompok</td>
+                                <td>Pertandingan basket persahabatan antar kelas (Classmeeting).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Dampak -->
+            <div class="grid-2">
+                <section class="card border-green">
+                    <h3 style="color: var(--success); font-weight:700; margin-bottom: 15px;"><i class="fa-solid fa-square-check"></i> Dampak Positif</h3>
+                    <ul>
+                        <li>Mempererat tali persahabatan dan kekeluargaan antar siswa.</li>
+                        <li>Membentuk keteraturan serta integrasi sosial di masyarakat.</li>
+                    </ul>
+                </section>
+                <section class="card border-red">
+                    <h3 style="color: var(--danger); font-weight:700; margin-bottom: 15px;"><i class="fa-solid fa-triangle-exclamation"></i> Dampak Negatif</h3>
+                    <ul>
+                        <li>Potensi timbulnya aksi bullying atau diskriminasi kelompok minoritas.</li>
+                        <li>Kerusakan sarana akibat perselisihan horizontal.</li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Kesimpulan -->
+            <section class="card summary-card">
+                <h2><i class="fa-solid fa-thumbtack"></i> Kesimpulan</h2>
+                <p>Interaksi sosial adalah fondasi utama kehidupan bermasyarakat. Tanpa adanya interaksi, tidak akan mungkin ada kehidupan bersama. Melalui pemahaman materi ini, kita diharapkan mampu mengarahkan interaksi harian kita menuju kerja sama yang sehat dan menghindari perpecahan di lingkungan sekolah.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!--         HALAMAN 2: ARENA KUIS PREMIUM      -->
+    <!-- ========================================== -->
+    <div id="page-quiz" class="hidden page-fade">
+        <div class="score-panel">
+            <div class="container panel-flex">
+                <span><i class="fa-solid fa-spinner"></i> Progress: <strong id="progressText">0 / 5</strong></span>
+                <span><i class="fa-solid fa-trophy" style="color: #f59e0b;"></i> Score: <strong id="liveScore">0</strong></span>
+            </div>
+        </div>
+
+        <main class="container" style="max-width: 800px; margin-top: 30px;">
+            <div class="card quiz-container-box">
+                <h2 style="text-align: center; color: #0f172a; margin-bottom: 5px; justify-content: center;">🔥 ARENA TANTANGAN 🔥</h2>
+                <p style="text-align: center; color: #64748b; margin-bottom: 35px; font-weight: 500;">Uji pengetahuan sosiologimu langsung di sini. Klik opsi untuk memeriksa.</p>
+
+                <!-- Soal 1 -->
+                <div class="question-group active-question" id="block-q1">
+                    <span class="badge-type badge-pg"><i class="fa-solid fa-list-ul"></i> Pilihan Ganda</span>
+                    <p class="question">1. Apa yang dimaksud dengan interaksi sosial?</p>
+                    <div class="options">
+                        <button class="opt-btn" onclick="checkAnswer('q1', 'A', this)"><span>A. Hubungan timbal balik yang dinamis antarindividu atau kelompok</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q1', 'B', this)"><span>B. Proses menyendiri tanpa bantuan orang lain</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q1', 'C', this)"><span>C. Konflik bersenjata antarnegara besar</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q1', 'D', this)"><span>D. Kegiatan membaca buku sendirian di kamar</span> <i class="fa-regular fa-circle"></i></button>
+                    </div>
+                    <div class="feedback-msg"></div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="question-group" id="block-q2">
+                    <span class="badge-type badge-pg"><i class="fa-solid fa-list-ul"></i> Pilihan Ganda</span>
+                    <p class="question">2. Manakah di bawah ini yang merupakan contoh interaksi sosial asosiatif?</p>
+                    <div class="options">
+                        <button class="opt-btn" onclick="checkAnswer('q2', 'A', this)"><span>A. Tawuran antarpelajar di jalan raya</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q2', 'B', this)"><span>B. Gotong royong membersihkan halaman sekolah</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q2', 'C', this)"><span>C. Saling menyebarkan berita bohong (hoaks)</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q2', 'D', this)"><span>D. Persaingan tidak sehat saat ujian nasional</span> <i class="fa-regular fa-circle"></i></button>
+                    </div>
+                    <div class="feedback-msg"></div>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="question-group" id="block-q3">
+                    <span class="badge-type badge-pg"><i class="fa-solid fa-list-ul"></i> Pilihan Ganda</span>
+                    <p class="question">3. Tindakan meniru gaya rambut atau pakaian artis idola secara sekilas disebut sebagai...</p>
+                    <div class="options">
+                        <button class="opt-btn" onclick="checkAnswer('q3', 'A', this)"><span>A. Empati</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q3', 'B', this)"><span>B. Sugesti</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q3', 'C', this)"><span>C. Imitasi</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q3', 'D', this)"><span>D. Asimilasi</span> <i class="fa-regular fa-circle"></i></button>
+                    </div>
+                    <div class="feedback-msg"></div>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="question-group" id="block-q4">
+                    <span class="badge-type badge-tf"><i class="fa-solid fa-check-double"></i> Benar / Salah</span>
+                    <p class="question">4. "Kontak sosial dan komunikasi adalah dua syarat utama yang harus dipenuhi agar interaksi sosial dapat terjadi."</p>
+                    <div class="options">
+                        <button class="opt-btn" onclick="checkAnswer('q4', 'True', this)"><span>TRUE (BENAR)</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q4', 'False', this)"><span>FALSE (SALAH)</span> <i class="fa-regular fa-circle"></i></button>
+                    </div>
+                    <div class="feedback-msg"></div>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="question-group" id="block-q5">
+                    <span class="badge-type badge-tf"><i class="fa-solid fa-check-double"></i> Benar / Salah</span>
+                    <p class="question">5. "Interaksi sosial disosiatif adalah bentuk hubungan yang mengarah pada persatuan dan mempererat integrasi sosial masyarakat."</p>
+                    <div class="options">
+                        <button class="opt-btn" onclick="checkAnswer('q5', 'True', this)"><span>TRUE (BENAR)</span> <i class="fa-regular fa-circle"></i></button>
+                        <button class="opt-btn" onclick="checkAnswer('q5', 'False', this)"><span>FALSE (SALAH)</span> <i class="fa-regular fa-circle"></i></button>
+                    </div>
+                    <div class="feedback-msg"></div>
+                </div>
+
+                <!-- Box Akses External Kahoot -->
+                <div class="kahoot-box">
+                    <h3><i class="fa-solid fa-rocket"></i> Ingin Mode Kompetisi Kelas?</h3>
+                    <p>Mainkan kuis interaktif seru bareng teman kelompok dan sekelas secara real-time via room Kahoot!</p>
+                    <a href="https://create.kahoot.it/share/interaksi-sosial/d12e9fe3-a29c-44cc-b48e-09804bda1d33" target="_blank" class="kahoot-btn">Buka Aplikasi Kahoot <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <!-- Akhir Penilaian -->
+                <div id="quizResultBox" class="result-card hidden">
+                    <h3><i class="fa-solid fa-flag-checkered" style="color: var(--accent); font-size: 2.5rem;"></i><br><br>Selesai!</h3>
+                    <p id="finalScoreText" class="score-number">Skor Akhir: 0 / 100</p>
+                    <p id="finalFeedback" style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 25px;"></p>
+                    <button onclick="restartQuiz()" class="btn-quiz-nav" style="background: var(--primary); border: none; font-size: 1rem; font-weight: 700; padding: 12px 35px; border-radius: 12px; cursor: pointer; color: white;"><i class="fa-solid fa-rotate-left"></i> Ulangi Kuis</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 IPAS Interaksi Sosial — Media Edukasi Interaktif Tingkat Unggul.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!--                  JAVASCRIPT                -->
+    <!-- ========================================== -->
+    <script>
+        // Pergantian Halaman SPA (Single Page Application)
+        function switchPage(pageName) {
+            const materiPage = document.getElementById('page-materi');
+            const quizPage = document.getElementById('page-quiz');
+            const navMateri = document.getElementById('nav-materi');
+            const navQuiz = document.getElementById('nav-quiz');
+
+            if (pageName === 'materi') {
+                materiPage.classList.remove('hidden');
+                quizPage.classList.add('hidden');
+                navMateri.classList.add('active');
+                navQuiz.classList.remove('active');
+            } else if (pageName === 'quiz') {
+                quizPage.classList.remove('hidden');
+                materiPage.classList.add('hidden');
+                navQuiz.classList.add('active');
+                navMateri.classList.remove('active');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Kunci Jawaban Soal Asli
+        const answerKeys = { q1: "A", q2: "B", q3: "C", q4: "True", q5: "False" };
+        let currentScore = 0;
+        let answeredCount = 0;
+
+        function checkAnswer(questionId, selectedOpt, element) {
+            const parentBlock = document.getElementById('block-' + questionId);
+            const allButtons = parentBlock.querySelectorAll('.opt-btn');
+            const feedbackDiv = parentBlock.querySelector('.feedback-msg');
+            const correctAns = answerKeys[questionId];
+
+            // Cegah klik berulang pada soal yang sama
+            allButtons.forEach(btn => btn.disabled = true);
+
+            answeredCount++;
+            document.getElementById('progressText').innerText = `${answeredCount} / 5`;
+
+            const iconPlaceholder = element.querySelector('i');
+
+            if (selectedOpt === correctAns) {
+                element.classList.add('correct');
+                if(iconPlaceholder) {
+                    iconPlaceholder.className = "fa-solid fa-circle-check";
+                }
+                currentScore += 20;
+                document.getElementById('liveScore').innerText = currentScore;
+                feedbackDiv.innerHTML = "<span style='color: var(--success);'><i class='fa-solid fa-face-smile'></i> Keren! Jawabanmu 100% tepat.</span>";
+            } else {
+                element.classList.add('wrong');
+                if(iconPlaceholder) {
+                    iconPlaceholder.className = "fa-solid fa-circle-xmark";
+                }
+                
+                // Cari alternatif tombol jawaban yang seharusnya benar untuk diberi petunjuk visual ringkas
+                allButtons.forEach(btn => {
+                    const textStr = btn.innerText;
+                    if (textStr.startsWith(correctAns) || (correctAns === 'True' && textStr.includes('TRUE')) || (correctAns === 'False' && textStr.includes('FALSE'))) {
+                        btn.classList.add('correct-highlight');
+                        const rightIcon = btn.querySelector('i');
+                        if(rightIcon) rightIcon.className = "fa-solid fa-circle-check";
+                    }
+                });
+                feedbackDiv.innerHTML = `<span style='color: var(--danger);'><i class='fa-solid fa-circle-exclamation'></i> Kurang pas. Jawaban yang betul adalah pilihan (${correctAns}).</span>`;
+            }
+
+            // Validasi Penutupan Sesi
+            if (answeredCount === 5) {
+                setTimeout(() => {
+                    const resBox = document.getElementById('quizResultBox');
+                    resBox.classList.remove('hidden');
+                    document.getElementById('finalScoreText').innerText = "Skor Akhir: " + currentScore + " / 100";
+                    
+                    let fb = "";
+                    if(currentScore === 100) fb = "Luar biasa, nilai sempurna! Kamu benar-benar menguasai esensi materi Interaksi Sosial! 🌟🏆";
+                    else if(currentScore >= 60) fb = "Kerja bagus! Kompetensi analisismu sudah berada di jalur yang benar. 🔥";
+                    else fb = "Jangan berkecil hati. Kamu bisa membaca ulang materi di tab kiri untuk memperkuat fondasimu! 📚";
+                    
+                    document.getElementById('finalFeedback').innerText = fb;
+                    resBox.scrollIntoView({ behavior: 'smooth' });
+                }, 700);
+            }
+        }
+
+        // Reset Status Kuis ke Semula
+        function restartQuiz() {
+            currentScore = 0;
+            answeredCount = 0;
+            document.getElementById('liveScore').innerText = "0";
+            document.getElementById('progressText').innerText = "0 / 5";
+            document.getElementById('quizResultBox').classList.add('hidden');
+            
+            const allOptionButtons = document.querySelectorAll('.opt-btn');
+            allOptionButtons.forEach(btn => {
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong', 'correct-highlight');
+                const icon = btn.querySelector('i');
+                if(icon) icon.className = "fa-regular fa-circle";
+            });
+
+            const allFeedbacks = document.querySelectorAll('.feedback-msg');
+            allFeedbacks.forEach(div => div.innerHTML = "");
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
